@@ -1,0 +1,101 @@
+name: Docker CICD
+
+on:
+    push: 
+        branches: ["main"]
+
+jobs:
+    CI:
+        runs-on: ubuntu-latest
+        steps:
+            - name: checkout
+              uses: actions/checkout@v4
+
+            - name: Check internal links and anchors
+              run: |
+                  set -euo pipefail
+                  status=0
+                  for file in *.html; do
+                      while IFS= read -r target; do
+                          path="${target%%#*}"
+                          path="${path%%\?*}"
+                          anchor=""
+                          if [[ "$target" == *"#"* ]]; then
+                              anchor="${target#*#}"
+                              anchor="${anchor%%\?*}"
+                          fi
+                          if [ -n "$path" ] && [ ! -f "$path" ]; then
+                              echo "::error file=$file::Missing linked file: $path"
+                              status=1
+                          fi
+                          if [ -n "$anchor" ]; then
+                              target_file="${path:-$file}"
+                              if [ ! -f "$target_file" ] || ! grep -q "id=\"$anchor\"" "$target_file"; then
+                                  echo "::error file=$file::Missing anchor #$anchor referenced from $target_file"
+                                  status=1
+                              fi
+                          fi
+                      done < <(grep -oE 'href="\./[^"]*"' "$file" | sed -E 's/^href="\.\///; s/"$//')
+                  done
+                  exit $status
+
+            - name: Check media asset references
+              run: |
+                  set -euo pipefail
+                  status=0
+                  for file in *.html; do
+                      while IFS= read -r asset; do
+                          if [ ! -f "$asset" ]; then
+                              echo "::error file=$file::Missing media asset: $asset"
+                              status=1
+                          fi
+                      done < <(grep -oE 'src="\./media/[^"]*"' "$file" | sed -E 's#^src="\./##; s/"$//')
+                  done
+                  exit $status
+
+            - name: Build Docker image
+              run: docker build -t sanabi-site:ci .
+
+            - name: Smoke test container
+              run: |
+                  set -euo pipefail
+                  docker run -d --name sanabi-smoke -p 8080:80 sanabi-site:ci
+
+                  cleanup() {
+                      docker logs sanabi-smoke || true
+                      docker rm -f sanabi-smoke > /dev/null 2>&1 || true
+                  }
+                  trap cleanup EXIT
+
+                  for i in $(seq 1 15); do
+                      curl -fs http://localhost:8080/ > /dev/null && break
+                      sleep 1
+                  done
+
+                  for page in / /index.html /characters.html /dlc.html /guide.html /story.html /archive.html /style.css /reveal.js; do
+                      code=$(curl -s -o /dev/null -w "%{http_code}" "http://localhost:8080$page")
+                      echo "$code  $page"
+                      if [ "$code" != "200" ]; then
+                          echo "::error::$page returned $code"
+                          exit 1
+                      fi
+                  done
+
+    CD:
+        needs: CI
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        runs-on: ubuntu-latest
+        steps:
+            - name: Deploy over SSH
+              uses: appleboy/ssh-action@v1
+              with:
+                host: ${{ secrets.SSH_HOST }}
+                port: ${{ secrets.SSH_PORT }}
+                username: ${{ secrets.SSH_USERNAME }}
+                key: ${{ secrets.SSH_KEY }}
+                script: |
+                    cd ${{ secrets.PATH }}
+                    git pull origin main
+                    docker build -t sanabi-image:latest .
+                    docker rm -f SANABI || true
+                    docker run -d -p 8084:80 --name SANABI sanabi-image:latest
