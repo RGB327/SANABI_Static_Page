@@ -94,7 +94,8 @@ jobs:
                 username: ${{ secrets.SSH_USERNAME }}
                 key: ${{ secrets.SSH_KEY }}
                 script: |
-                    cd ${{ secrets.PATH }}
+                    set -e
+                    cd ${{ secrets.DEPLOY_PATH }}
                     git pull origin main
                     docker build -t sanabi-image:latest .
                     docker rm -f SANABI || true
