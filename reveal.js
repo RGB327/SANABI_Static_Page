@@ -26,6 +26,12 @@
     ".feature-shot",
     ".guestbook-panel",
     ".guestbook-table-wrap",
+    ".admin-login-panel",
+    ".admin-dashboard-head",
+    ".admin-records",
+    ".password-change-form",
+    ".warning-box",
+    ".ending",
     ".sources",
     "footer",
   ];
@@ -40,12 +46,24 @@
 
   document.documentElement.classList.add("reveal-ready");
 
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    targets.forEach((element) => element.classList.add("is-visible"));
+    return;
+  }
+
+  const pending = new Map();
+  let animationFrame = 0;
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      const visible = entry.isIntersecting;
-      requestAnimationFrame(() => entry.target.classList.toggle("is-visible", visible));
+      pending.set(entry.target, entry.isIntersecting);
     });
-  }, { threshold: 0.08, rootMargin: "0px 0px -4% 0px" });
+    if (animationFrame) return;
+    animationFrame = requestAnimationFrame(() => {
+      pending.forEach((visible, target) => target.classList.toggle("is-visible", visible));
+      pending.clear();
+      animationFrame = 0;
+    });
+  }, { threshold: 0.06, rootMargin: "-3% 0px -3% 0px" });
 
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {

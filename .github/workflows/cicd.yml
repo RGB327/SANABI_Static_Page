@@ -72,7 +72,7 @@ jobs:
                       sleep 1
                   done
 
-                  for page in / /index.html /characters.html /dlc.html /guide.html /story.html /archive.html /style.css /reveal.js; do
+                  for page in / /index.html /characters.html /dlc.html /guide.html /story.html /archive.html /guestbook.html /admin.html /style.css /subpages.css /design-v2.css /reveal.js; do
                       code=$(curl -s -o /dev/null -w "%{http_code}" "http://localhost:8080$page")
                       echo "$code  $page"
                       if [ "$code" != "200" ]; then
