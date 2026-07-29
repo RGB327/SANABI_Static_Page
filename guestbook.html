@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>산나비 방명록 | SANABI</title>
+  <meta name="description" content="산나비 팬메이드 프로모션 사이트에 감상을 남기는 방명록">
+  <link rel="icon" href="./favicon.svg">
+  <link rel="stylesheet" href="./subpages.css?v=20260729-17">
+  <script defer src="./reveal.js?v=20260729-17"></script>
+  <script defer src="./guestbook.js?v=20260729-17"></script>
+</head>
+<body>
+  <header class="sub-header">
+    <a class="wordmark" href="./index.html"><span class="mark"><img src="./media/sanabi-emblem.png" alt=""></span><span>SANABI</span></a>
+    <nav aria-label="주요 메뉴"><a href="./story.html">스토리</a><a href="./characters.html">등장인물</a><a href="./guide.html">가이드</a><a href="./dlc.html">DLC</a><a class="active" href="./guestbook.html">방명록</a><a href="./archive.html">기밀기록</a></nav>
+    <a class="back" href="./index.html">메인으로 ←</a>
+  </header>
+
+  <section class="sub-hero guestbook-hero">
+    <img src="./media/sanabi-shot-3.jpg" alt="마고시티의 네온 거리">
+    <div class="hero-inner">
+      <p class="eyebrow">VISITOR LOG // MAGO NETWORK</p>
+      <h1>방문자<br><em>기록</em></h1>
+      <p>마고시티를 지나며 느낀 감상과 기억을 남겨주세요. 이름과 메시지를 입력하면 접속 IP와 작성 시간이 함께 기록됩니다.</p>
+    </div>
+  </section>
+
+  <main class="page-shell guestbook-page">
+    <div class="section-label">01 / WRITE A MESSAGE</div>
+    <section class="guestbook-panel">
+      <div class="guestbook-intro">
+        <p class="eyebrow">NEW TRANSMISSION</p>
+        <h2>메시지 남기기</h2>
+        <p>이름은 20자, 메시지는 300자까지 입력할 수 있습니다. IP는 서버에서 자동으로 확인하므로 따로 적지 않아도 됩니다.</p>
+      </div>
+      <form id="guestbook-form" class="guestbook-form">
+        <label for="guestbook-name">이름</label>
+        <input id="guestbook-name" name="name" type="text" maxlength="20" autocomplete="name" placeholder="이름을 입력하세요" required>
+        <label for="guestbook-message">메시지</label>
+        <textarea id="guestbook-message" name="message" maxlength="300" rows="5" placeholder="산나비에 대한 감상을 남겨주세요" required></textarea>
+        <div class="guestbook-actions">
+          <p id="guestbook-status" role="status" aria-live="polite"></p>
+          <button class="guestbook-submit" type="submit">기록 전송 ↗</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="section-label">02 / VISITOR RECORDS</div>
+    <section class="guestbook-records">
+      <div class="guestbook-heading"><h2>방명록 기록</h2><div class="guestbook-heading-actions"><a class="admin-mode-link" href="./admin.html">관리자 모드</a><button id="guestbook-refresh" type="button">새로고침 ↻</button></div></div>
+      <div class="guestbook-table-wrap">
+        <table class="guestbook-table public-guestbook-table">
+          <thead><tr><th scope="col">이름</th><th scope="col">메시지</th><th scope="col">시간</th><th scope="col">관리</th></tr></thead>
+          <tbody id="guestbook-body"><tr class="guestbook-empty"><td colspan="4">기록을 불러오는 중입니다.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="guestbook-edit-dialog" class="guestbook-dialog">
+    <form id="guestbook-edit-form">
+      <p class="eyebrow">EDIT YOUR RECORD</p>
+      <h2>내 글 수정</h2>
+      <input id="guestbook-edit-id" type="hidden">
+      <label for="guestbook-edit-name">이름</label>
+      <input id="guestbook-edit-name" type="text" maxlength="20" required>
+      <label for="guestbook-edit-message">메시지</label>
+      <textarea id="guestbook-edit-message" maxlength="300" rows="6" required></textarea>
+      <p id="guestbook-edit-status" class="guestbook-dialog-status" role="status" aria-live="polite"></p>
+      <div class="guestbook-dialog-actions"><button id="guestbook-edit-cancel" type="button">취소</button><button type="submit">저장</button></div>
+    </form>
+  </dialog>
+
+  <footer class="sub-footer"><span>비공식 팬메이드 프로모션</span><span>© WONDER POTION · NEOWIZ</span></footer>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>산나비 방명록 관리자 | SANABI</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="./favicon.svg">
+  <link rel="stylesheet" href="./subpages.css?v=20260729-18">
+  <script defer src="./admin.js?v=20260729-18"></script>
+</head>
+<body>
+  <header class="sub-header">
+    <a class="wordmark" href="./index.html"><span class="mark"><img src="./media/sanabi-emblem.png" alt=""></span><span>SANABI</span></a>
+    <nav aria-label="관리자 메뉴"><a href="./guestbook.html">공개 방명록</a><a class="active" href="./admin.html">관리자</a></nav>
+    <a class="back" href="./guestbook.html">방명록으로 ←</a>
+  </header>
+
+  <section class="admin-hero">
+    <div><p class="eyebrow">RESTRICTED ACCESS // ADMIN ONLY</p><h1>관리자<br><em>모드</em></h1></div>
+  </section>
+
+  <main class="page-shell admin-page">
+    <section id="admin-login-panel" class="admin-login-panel">
+      <div class="section-label">01 / ADMIN LOGIN</div>
+      <form id="admin-login-form" class="admin-form admin-login-form">
+        <div><p class="eyebrow">AUTHENTICATION REQUIRED</p><h2>관리자 로그인</h2><p>최초 비밀번호는 1234입니다. 로그인 후 반드시 새 비밀번호로 변경해주세요.</p></div>
+        <div class="admin-fields"><label for="admin-password">비밀번호</label><input id="admin-password" name="password" type="password" autocomplete="current-password" required><button type="submit">관리자 모드 진입 ↗</button><p id="admin-login-status" class="admin-status" role="status" aria-live="polite"></p></div>
+      </form>
+    </section>
+
+    <section id="admin-dashboard" class="admin-dashboard" hidden>
+      <div class="admin-dashboard-head"><div><p class="eyebrow">AUTHORIZED SESSION</p><h2>방명록 관리</h2></div><button id="admin-logout" class="admin-outline-button" type="button">로그아웃</button></div>
+
+      <div class="section-label">02 / PAGE ACCESS LOG</div>
+      <section class="admin-records">
+        <div class="guestbook-heading"><h2>사이트 접속 기록</h2><button id="admin-visit-refresh" type="button">새로고침 ↻</button></div>
+        <p class="admin-privacy-note">같은 IP가 같은 날 다시 접속하면 새 행을 추가하지 않고 접속 수를 올립니다. 최근 접속 페이지와 시간이 함께 갱신되며, 이메일과 Chrome 프로필명은 수집하지 않습니다.</p>
+        <div class="guestbook-table-wrap"><table class="guestbook-table visit-table"><thead><tr><th scope="col">IP</th><th scope="col">기기</th><th scope="col">최근 페이지</th><th scope="col">접속 수</th><th scope="col">최근 시간</th></tr></thead><tbody id="admin-visit-body"><tr class="guestbook-empty"><td colspan="5">접속 기록을 불러오는 중입니다.</td></tr></tbody></table></div>
+      </section>
+
+      <div class="section-label">03 / PRIVATE GUESTBOOK RECORDS</div>
+      <section class="admin-records">
+        <div class="guestbook-heading"><h2>IP 포함 기록</h2><button id="admin-refresh" type="button">새로고침 ↻</button></div>
+        <p class="admin-privacy-note">이 화면의 IP 정보는 외부에 공유하지 마세요. 공개 방명록 API와 화면에는 IP가 포함되지 않습니다.</p>
+        <div class="guestbook-table-wrap"><table class="guestbook-table admin-table"><thead><tr><th scope="col">이름 (IP)</th><th scope="col">메시지</th><th scope="col">시간</th></tr></thead><tbody id="admin-guestbook-body"><tr class="guestbook-empty"><td colspan="3">관리자 기록을 불러오는 중입니다.</td></tr></tbody></table></div>
+      </section>
+
+      <div class="section-label">04 / CHANGE PASSWORD</div>
+      <form id="admin-password-form" class="admin-form password-change-form">
+        <div><p class="eyebrow">SECURITY SETTINGS</p><h2>비밀번호 변경</h2><p>변경 후에는 모든 관리자 세션이 종료되며 새 비밀번호로 다시 로그인해야 합니다.</p></div>
+        <div class="admin-fields"><label for="current-password">현재 비밀번호</label><input id="current-password" name="currentPassword" type="password" autocomplete="current-password" required><label for="new-password">새 비밀번호</label><input id="new-password" name="newPassword" type="password" minlength="4" maxlength="72" autocomplete="new-password" required><label for="confirm-password">새 비밀번호 확인</label><input id="confirm-password" name="confirmPassword" type="password" minlength="4" maxlength="72" autocomplete="new-password" required><button type="submit">비밀번호 변경</button><p id="admin-password-status" class="admin-status" role="status" aria-live="polite"></p></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="sub-footer"><span>비공식 팬메이드 프로모션</span><span>관리자 전용 화면</span></footer>
+</body>
+</html>

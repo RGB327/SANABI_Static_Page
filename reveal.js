@@ -24,6 +24,8 @@
     ".next-pages > h2",
     ".next-card",
     ".feature-shot",
+    ".guestbook-panel",
+    ".guestbook-table-wrap",
     ".sources",
     "footer",
   ];
