@@ -313,6 +313,31 @@ textarea:focus-visible { outline: 3px solid var(--acid); outline-offset: 4px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-  .reveal-ready .reveal-target { opacity: 1; transform: none; }
+  .hero-bg,
+  .hero-content,
+  .hero-inner,
+  .signal-strip::after,
+  .section-index::after,
+  .sub-hero::after { animation: none !important; }
+  .site-header nav a:hover,
+  .sub-header nav a:hover,
+  .header-cta:hover,
+  .back:hover,
+  .primary-btn:hover,
+  .text-btn:hover,
+  .character-link:hover,
+  .source-button:hover,
+  .guestbook-submit:hover,
+  .guestbook-heading button:hover,
+  .admin-mode-link:hover,
+  .admin-outline-button:hover,
+  .admin-fields button:hover,
+  .guestbook-row-actions button:hover,
+  .guestbook-dialog-actions button:hover { animation: none !important; }
+  .reveal-ready .reveal-target {
+    opacity: 0;
+    transform: none;
+    transition: opacity .38s ease var(--reveal-delay,0ms);
+  }
+  .reveal-ready .reveal-target.is-visible { opacity: 1; transform: none; }
 }

@@ -45,11 +45,10 @@
   });
 
   document.documentElement.classList.add("reveal-ready");
-
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    targets.forEach((element) => element.classList.add("is-visible"));
-    return;
-  }
+  document.documentElement.classList.toggle(
+    "reduced-motion",
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
 
   const pending = new Map();
   let animationFrame = 0;
@@ -63,7 +62,7 @@
       pending.clear();
       animationFrame = 0;
     });
-  }, { threshold: 0.06, rootMargin: "-3% 0px -3% 0px" });
+  }, { threshold: 0.12, rootMargin: "0px 0px -10% 0px" });
 
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
